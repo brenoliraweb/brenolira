@@ -1,6 +1,6 @@
 .lab {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
 }
 
@@ -30,4 +30,28 @@
 .lab-card__stack {
   color: var(--color-teal-text);
   font-size: 12px;
+}
+
+@media (min-width: 620px) {
+  .lab {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lab-card:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 960px) {
+  .lab {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .lab-card {
+    grid-column: span 2;
+  }
+
+  .lab-card:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
 }
