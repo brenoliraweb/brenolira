@@ -38,6 +38,8 @@ export function initProcess() {
   const gets = root.querySelector('[data-process-gets]');
   const prev = root.querySelector('[data-process-prev]');
   const next = root.querySelector('[data-process-next]');
+  const details = root.querySelectorAll('.process__text, .process__gets-item');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const last = PROCESS_STEPS.length - 1;
 
   let current = 0;
@@ -51,7 +53,7 @@ export function initProcess() {
       button.setAttribute('aria-current', index === current ? 'step' : 'false');
     });
 
-    progress.style.width = `${(current / last) * 100}%`;
+    progress.style.transform = `scaleX(${current / last})`;
     count.textContent = `Etapa ${current + 1} de ${PROCESS_STEPS.length}`;
     title.textContent = step.title;
     desc.textContent = step.text;
@@ -60,9 +62,25 @@ export function initProcess() {
     next.disabled = current === last;
   }
 
+  function animateDetails() {
+    const from = reducedMotion.matches
+      ? { opacity: 0 }
+      : { opacity: 0, transform: 'translateY(4px)' };
+
+    details.forEach((element) => {
+      element.animate?.([from, { opacity: 1, transform: 'none' }], {
+        duration: 200,
+        easing: 'cubic-bezier(.23, 1, .32, 1)'
+      });
+    });
+  }
+
   function goTo(index) {
-    current = Math.min(Math.max(index, 0), last);
+    const target = Math.min(Math.max(index, 0), last);
+    if (target === current) return;
+    current = target;
     render();
+    animateDetails();
   }
 
   buttons.forEach((button) => {

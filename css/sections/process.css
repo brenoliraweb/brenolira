@@ -18,16 +18,17 @@
   left: 10%;
   right: 10%;
   height: 3px;
+  overflow: hidden;
   border-radius: 3px;
   background: #E3EFED;
 }
 
 .process__progress {
-  width: 0;
   height: 100%;
-  border-radius: 3px;
   background: var(--color-accent);
-  transition: width .4s ease;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .3s var(--ease-out);
 }
 
 .process__steps {
@@ -68,7 +69,11 @@
   font-family: var(--font-mono);
   font-size: 14px;
   font-weight: 500;
-  transition: background-color .3s ease, color .3s ease;
+  transition: transform .16s var(--ease-out), background-color .2s var(--ease), color .2s var(--ease);
+}
+
+.step:active .step__num {
+  transform: scale(.95);
 }
 
 .step.is-reached .step__num {

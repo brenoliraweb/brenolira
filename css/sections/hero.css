@@ -28,9 +28,11 @@
   transition: background-color 1.8s ease;
 }
 
-.hero__cell:hover {
-  background-color: rgba(18, 181, 166, .30);
-  transition: background-color 0s;
+@media (hover: hover) and (pointer: fine) {
+  .hero__cell:hover {
+    background-color: rgba(18, 181, 166, .30);
+    transition: background-color 0s;
+  }
 }
 
 .hero__content {

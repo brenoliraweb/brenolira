@@ -2,8 +2,8 @@ export function initIntro() {
   const root = document.documentElement;
   if (!root.classList.contains('is-intro')) return;
 
-  const ENTER_TIME = 2400;
-  const LEAVE_TIME = 2000;
+  const ENTER_TIME = 1600;
+  const LEAVE_TIME = 1300;
   const SKIP_EVENTS = ['pointerdown', 'keydown', 'wheel', 'touchstart'];
   let leaving = false;
 

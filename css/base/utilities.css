@@ -21,10 +21,12 @@
 }
 
 .lift {
-  transition: transform .35s ease, box-shadow .35s ease;
+  transition: transform .2s var(--ease-out), box-shadow .2s var(--ease-out);
 }
 
-.lift:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 24px 48px rgba(17, 17, 17, .08);
+@media (hover: hover) and (pointer: fine) {
+  .lift:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 36px rgba(17, 17, 17, .08);
+  }
 }

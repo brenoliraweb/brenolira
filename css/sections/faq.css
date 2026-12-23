@@ -10,6 +10,31 @@
   background: #F7F7F5;
 }
 
+@supports (interpolate-size: allow-keywords) {
+  .faq__item {
+    interpolate-size: allow-keywords;
+  }
+
+  .faq__item::details-content {
+    overflow: hidden;
+    block-size: 0;
+    opacity: 0;
+    transition: block-size .2s var(--ease-out), opacity .15s var(--ease-out), content-visibility .2s allow-discrete;
+  }
+
+  .faq__item[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+    transition-duration: .25s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq__item::details-content {
+    transition: none;
+  }
+}
+
 .faq__question {
   display: flex;
   align-items: center;

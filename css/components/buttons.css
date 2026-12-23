@@ -8,7 +8,7 @@
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  transition: transform .2s var(--ease), background-color .2s var(--ease);
+  transition: transform .16s var(--ease-out), background-color .2s var(--ease), box-shadow .2s var(--ease);
 }
 
 .btn:active {
@@ -107,7 +107,11 @@
   background: #F2F2F0;
   color: var(--color-ink);
   cursor: pointer;
-  transition: background-color .2s var(--ease), opacity .2s var(--ease);
+  transition: transform .16s var(--ease-out), background-color .2s var(--ease), opacity .2s var(--ease);
+}
+
+.round-btn:active:not(:disabled) {
+  transform: scale(.95);
 }
 
 .round-btn:hover {
@@ -140,11 +144,13 @@
 }
 
 .link-arrow svg {
-  transition: transform .2s var(--ease);
+  transition: transform .2s var(--ease-out);
 }
 
-.link-arrow:hover svg {
-  transform: translate(2px, -2px);
+@media (hover: hover) and (pointer: fine) {
+  .link-arrow:hover svg {
+    transform: translate(2px, -2px);
+  }
 }
 
 .link-arrow--sm {
